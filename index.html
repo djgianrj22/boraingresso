@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BORA TICKETS — Demo</title>
+<meta name="theme-color" content="#080B09">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+:root{--black:#080B09;--forest:#172019;--green:#6CFB2C;--white:#fff;--gray:#8A918B;--line:#243026;--red:#FF5A5A;--warn:#FFC53D;--glow:0 0 24px rgba(108,251,44,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font:400 15px Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.display{font-family:Archivo,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.banner{background:var(--forest);color:var(--gray);font-size:12px;text-align:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.top img{height:52px}
+.menu{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.menu a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:22px;background:var(--forest);font-size:13px;font-weight:500}
+.menu a.on{background:var(--green);color:var(--black);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border:0;border-radius:14px;background:var(--green);color:var(--black);font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-1px)}
+.btn.ghost{background:var(--forest);color:var(--white)}
+.btn.red{background:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:12px;border-radius:10px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+h1,h2,h3{margin:0}
+h1.display{font-size:clamp(32px,8vw,60px);line-height:.95}
+h2.display{font-size:20px;margin:24px 0 12px}
+.green{color:var(--green)}.gray{color:var(--gray)}.small{font-size:12px}
+input,select,textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--forest);color:var(--white);padding:0 14px;font:400 15px Inter,sans-serif}
+textarea{padding:12px;min-height:90px}
+label{display:block;font-size:12px;color:var(--gray);margin:12px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--forest);color:var(--white);font:500 13px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--green);color:var(--black);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--forest);border-radius:22px;overflow:hidden}
+a.card:hover{border-color:var(--green)}
+.cover{height:130px;background:linear-gradient(160deg,#1d2b20,#0d130e);position:relative}
+.tag{position:absolute;left:12px;top:12px;background:var(--green);color:var(--black);font:600 11px Inter,sans-serif;padding:5px 10px;border-radius:12px}
+.pad{padding:14px}
+.panel{border:1px solid var(--line);background:var(--forest);border-radius:18px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--forest);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font:900 24px Archivo,sans-serif;font-style:italic;color:var(--green);margin-top:4px}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:var(--line)}
+.badge.ok{background:var(--green);color:var(--black)}.badge.no{background:var(--red);color:#fff}.badge.wait{background:var(--warn);color:var(--black)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{color:var(--gray);text-align:left;font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.lot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;margin:8px 0;border-radius:14px;background:var(--black)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:12px;border:0;background:var(--forest);color:#fff;font-size:18px;cursor:pointer}
+.qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}
+.tk{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.res{border-radius:22px;padding:22px;text-align:center;margin:12px 0;font-weight:600}
+.res h3{font:900 28px Archivo,sans-serif;font-style:italic;text-transform:uppercase}
+.res.ok{background:var(--green);color:var(--black)}.res.no{background:var(--red);color:#fff}.res.wait{background:var(--warn);color:var(--black)}
+video{width:100%;max-height:320px;border-radius:18px;background:#000;object-fit:cover}
+.empty{text-align:center;color:var(--gray);padding:36px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:var(--black);font-weight:600;padding:12px 18px;border-radius:14px;display:none;max-width:90%;z-index:9}
+#toast.err{background:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">DEMONSTRAÇÃO · dados salvos só neste navegador · pagamento simulado · nada aqui é real</div>
+<div class="wrap" id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+//#CORE-START
+var KEY='bora_demo_v1',DAY=864e5;
+var CATS=['Festas','Shows','Festivais','Música eletrônica','Pagode','Funk','Sertanejo','Eventos corporativos','Esportes','Gastronomia','Cursos e workshops'];
+var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3)}
+function newCode(){var a=new Uint32Array(10);crypto.getRandomValues(a);return Array.from(a,function(n){return ALPHA[n%ALPHA.length]}).join('')}
+function sum(code){var h=5381,s=code+'bora-demo';for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+function seed(){
+  var d={v:1,settings:{feePct:10,feeFixed:200},users:[
+    {id:'u_admin',name:'Admin BORA',email:'admin@bora.demo',pass:'admin123',role:'admin',approved:true,blocked:false},
+    {id:'u_prod',name:'Produtora Exemplo',email:'produtor@bora.demo',pass:'produtor123',role:'produtor',approved:true,blocked:false},
+    {id:'u_gate',name:'Operador Portaria',email:'portaria@bora.demo',pass:'portaria123',role:'operador',approved:true,blocked:false},
+    {id:'u_buy',name:'Comprador Exemplo',email:'comprador@bora.demo',pass:'comprador123',role:'comprador',approved:true,blocked:false}],
+    events:[],orders:[],tickets:[],access:[],scanned:{}};
+  var ev=[['Show Exemplo','Shows','Local Exemplo',3,[['Pista',8000,200],['VIP',15000,50]]],
+          ['Festa Exemplo','Festas','Clube Exemplo',7,[['1º lote',4000,150],['2º lote',6000,150]]],
+          ['Festival Exemplo','Festivais','Parque Exemplo',20,[['Dia único',12000,500],['Camarote',30000,40]]]];
+  ev.forEach(function(e){d.events.push({id:'e_'+uid(),ownerId:'u_prod',title:e[0],category:e[1],city:'Sua cidade',venue:e[2],date:new Date(Date.now()+e[3]*DAY).toISOString(),desc:'Evento fictício para testar a plataforma.',status:'published',paused:false,
+    lots:e[4].map(function(l){return{id:'l_'+uid(),name:l[0],price:l[1],qty:l[2],sold:0}})})});
+  return d}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}var d=seed();localStorage.setItem(KEY,JSON.stringify(d));return d}
+var db=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function userBy(id){return db.users.find(function(u){return u.id===id})}
+function eventBy(id){return db.events.find(function(e){return e.id===id})}
+function avail(l){return l.qty-l.sold}
+function feeFor(sub,qty){return Math.round(sub*db.settings.feePct/100)+db.settings.feeFixed*qty}
+function register(name,email,pass,role){
+  email=String(email||'').trim().toLowerCase();name=String(name||'').trim();
+  if(name.length<2)throw new Error('Informe seu nome.');
+  if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('E-mail inválido.');
+  if(String(pass||'').length<6)throw new Error('Senha com 6+ caracteres.');
+  if(db.users.some(function(u){return u.email===email}))throw new Error('E-mail já cadastrado.');
+  var u={id:'u_'+uid(),name:name,email:email,pass:pass,role:role==='produtor'?'produtor':'comprador',approved:role!=='produtor',blocked:false};
+  db.users.push(u);save();return u}
+function login(email,pass){
+  var u=db.users.find(function(x){return x.email===String(email||'').trim().toLowerCase()&&x.pass===pass});
+  if(!u)throw new Error('E-mail ou senha inválidos.');
+  if(u.blocked)throw new Error('Conta bloqueada pela administração.');
+  return u}
+function createOrder(userId,eventId,items,method){
+  var ev=eventBy(eventId);
+  if(!ev||ev.status!=='published'||ev.paused)throw new Error('Vendas indisponíveis para este evento.');
+  var lines=[],sub=0,qty=0;
+  items.forEach(function(it){
+    var l=ev.lots.find(function(x){return x.id===it.lotId});
+    var q=Math.floor(it.qty);
+    if(!l||!(q>=1)||q>6)throw new Error('Quantidade inválida (máx. 6 por lote).');
+    if(avail(l)<q)throw new Error('Ingressos esgotados em "'+l.name+'".');
+    lines.push({l:l,q:q});sub+=l.price*q;qty+=q});
+  if(!qty)throw new Error('Escolha ao menos 1 ingresso.');
+  var fee=feeFor(sub,qty),u=userBy(userId);
+  var order={id:'o_'+uid(),userId:userId,eventId:eventId,method:method,subtotal:sub,fee:fee,total:sub+fee,status:'paid',createdAt:new Date().toISOString(),
+    items:lines.map(function(x){return{lotId:x.l.id,name:x.l.name,qty:x.q,price:x.l.price}})};
+  lines.forEach(function(x){x.l.sold+=x.q;for(var i=0;i<x.q;i++)db.tickets.push({id:'t_'+uid(),code:newCode(),orderId:order.id,userId:userId,eventId:eventId,lot:x.l.name,holder:u.name,status:'valid',usedAt:null,usedBy:null})});
+  db.orders.push(order);save();return order}
+function payloadOf(t){var ev=eventBy(t.eventId);return 'BORA1:'+btoa(unescape(encodeURIComponent(JSON.stringify({c:t.code,e:t.eventId,t:ev?ev.title:'',h:t.holder,l:t.lot,k:sum(t.code)}))))}
+function parseRaw(raw){
+  raw=String(raw||'').trim();
+  if(raw.indexOf('BORA1:')===0){try{var o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(6)))));if(o&&o.c&&o.k===sum(o.c))return o}catch(e){}return null}
+  return {c:raw.toUpperCase().replace(/[^A-Z0-9]/g,''),manual:true}}
+function logAccess(r,code,info,op){db.access.unshift({at:new Date().toISOString(),code:code,result:r,op:op.name,holder:info&&info.h||'',event:info&&info.t||''});db.access=db.access.slice(0,300)}
+function validateScan(raw,sel,op){
+  var p=parseRaw(raw);
+  if(!p||!p.c){logAccess('INVALID',String(raw).slice(0,12),null,op);save();return{r:'INVALID',msg:'QR Code inválido.'}}
+  var t=db.tickets.find(function(x){return x.code===p.c});
+  if(t){
+    var ev=eventBy(t.eventId),info={h:t.holder,t:ev?ev.title:''};
+    if(sel!=='any'&&t.eventId!==sel){logAccess('WRONG_EVENT',t.code,info,op);save();return{r:'WRONG_EVENT',msg:'Ingresso de outro evento: '+info.t,t:t}}
+    if(t.status==='used'){logAccess('ALREADY_USED',t.code,info,op);save();return{r:'ALREADY_USED',msg:'Já utilizado em '+new Date(t.usedAt).toLocaleString('pt-BR')+' por '+t.usedBy,t:t}}
+    t.status='used';t.usedAt=new Date().toISOString();t.usedBy=op.name;logAccess('ADMITTED',t.code,info,op);save();
+    return{r:'ADMITTED',msg:t.holder+' · '+t.lot+' · '+info.t,t:t}}
+  if(p.manual){logAccess('INVALID',p.c,null,op);save();return{r:'INVALID',msg:'Código não encontrado neste aparelho.'}}
+  var info2={h:p.h,t:p.t};
+  if(sel!=='any'&&p.e!==sel){logAccess('WRONG_EVENT',p.c,info2,op);save();return{r:'WRONG_EVENT',msg:'Ingresso de outro evento: '+p.t}}
+  if(db.scanned[p.c]){logAccess('ALREADY_USED',p.c,info2,op);save();return{r:'ALREADY_USED',msg:'Já lido neste aparelho em '+new Date(db.scanned[p.c]).toLocaleString('pt-BR')}}
+  db.scanned[p.c]=new Date().toISOString();logAccess('ADMITTED',p.c,info2,op);save();
+  return{r:'ADMITTED',msg:p.h+' · '+p.l+' · '+p.t+' (leitura autônoma: ingresso emitido em outro aparelho)'}}
+//#CORE-END
+
+var $=function(s){return document.querySelector(s)};
+var app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function brl(c){return (c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function dt(i){return new Date(i).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}
+function toast(t,err){var e=$('#toast');e.textContent=t;e.className=err?'err':'';e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3500)}
+function me(){var id=localStorage.getItem('bora_session');var u=id&&userBy(id);return u&&!u.blocked?u:null}
+var ui={q:'',cat:'Todos',qty:{},ptab:'eventos',atab:'dash',gate:'any'};
+var cart=null,stream=null,scanning=false,lastScan={c:'',t:0};
+
+function nav(){
+  var u=me(),h=location.hash.slice(1)||'/',L=[['/','Eventos']];
+  if(u)L.push(['/ingressos','Meus ingressos']);
+  if(u&&(u.role==='produtor'||u.role==='admin'))L.push(['/produtor','Produtor']);
+  if(u&&(u.role==='operador'||u.role==='admin'))L.push(['/portaria','Portaria']);
+  if(u&&u.role==='admin')L.push(['/admin','Admin']);
+  var m=L.map(function(x){return '<a href="#'+x[0]+'"'+(h===x[0]||(x[0]!=='/'&&h.indexOf(x[0])===0)?' class="on"':'')+'>'+x[1]+'</a>'}).join('');
+  var right=u?'<span class="gray small">'+esc(u.name)+'</span> <button class="btn ghost sm" data-a="logout">Sair</button>':'<a class="btn sm" href="#/login">Entrar</a>';
+  return '<div class="top"><a href="#/"><img src="/logo.png" alt="BORA TICKETS"></a><nav class="menu" aria-label="Principal">'+m+'</nav><div>'+right+'</div></div>'}
+
+function home(){
+  return '<h1 class="display">Seu evento.<br>Seu ingresso.<br><span class="green">Sua experiência.</span></h1>'+
+  '<div style="margin:18px 0 0"><input id="q" type="search" placeholder="Buscar evento, local ou cidade" aria-label="Buscar" value="'+esc(ui.q)+'"></div>'+
+  '<div class="chips" id="chips"></div><div class="grid" id="grid"></div><div class="empty" id="none" style="display:none"><h3 class="display">Nenhum evento encontrado</h3><p>Tente outra busca ou categoria.</p></div>'}
+function updateGrid(){
+  var ch=['Todos'].concat(CATS);
+  $('#chips').innerHTML=ch.map(function(c){return '<button class="chip'+(c===ui.cat?' on':'')+'" data-a="cat" data-v="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  var q=ui.q.trim().toLowerCase();
+  var list=db.events.filter(function(e){return e.status==='published'&&(ui.cat==='Todos'||e.category===ui.cat)&&(e.title+' '+e.venue+' '+e.city).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return a.date<b.date?-1:1});
+  $('#grid').innerHTML=list.map(function(e){var min=Math.min.apply(null,e.lots.map(function(l){return l.price}));var left=e.lots.reduce(function(s,l){return s+avail(l)},0);
+    return '<a class="card" href="#/evento/'+e.id+'"><div class="cover"><span class="tag">'+esc(e.category)+'</span></div><div class="pad"><div class="green small" style="font-weight:600">'+dt(e.date)+'</div><h3 style="margin:3px 0">'+esc(e.title)+'</h3><div class="gray small">'+esc(e.venue)+' · '+esc(e.city)+'</div><div class="small" style="margin-top:8px">'+(left?'a partir de '+brl(min):'<span class="badge no">Esgotado</span>')+'</div></div></a>'}).join('');
+  $('#none').style.display=list.length?'none':'block'}
+
+function eventView(id){
+  var e=eventBy(id);if(!e||(e.status!=='published'&&!(me()&&(me().id===e.ownerId||me().role==='admin'))))return '<div class="empty">Evento não encontrado.</div>';
+  var lots=e.lots.map(function(l){var q=ui.qty[l.id]||0,a=avail(l);
+    return '<div class="lot"><div><b>'+esc(l.name)+'</b><div class="gray small">'+brl(l.price)+' · '+(a?a+' disponíveis':'esgotado')+'</div></div><div class="qty"><button data-a="qty" data-l="'+l.id+'" data-s="-1" aria-label="Menos '+esc(l.name)+'">−</button><b aria-live="polite">'+q+'</b><button data-a="qty" data-l="'+l.id+'" data-s="1" aria-label="Mais '+esc(l.name)+'"'+(a?'':' disabled')+'>+</button></div></div>'}).join('');
+  var sub=0,n=0;e.lots.forEach(function(l){var q=ui.qty[l.id]||0;sub+=q*l.price;n+=q});
+  return '<a class="gray small" href="#/">← Eventos</a><div class="panel"><span class="badge ok">'+esc(e.category)+'</span> '+(e.status!=='published'?'<span class="badge wait">'+esc(e.status==='pending'?'aguardando aprovação':e.status)+'</span>':'')+
+  '<h1 class="display" style="font-size:34px;margin:10px 0">'+esc(e.title)+'</h1><div class="green" style="font-weight:600">'+dt(e.date)+'</div><div class="gray">'+esc(e.venue)+' · '+esc(e.city)+'</div><p>'+esc(e.desc)+'</p></div>'+
+  '<h2 class="display">Ingressos</h2>'+lots+'<div class="row" style="margin-top:12px"><div>'+(n?'<b>'+n+' ingresso(s)</b> · subtotal '+brl(sub):'<span class="gray">Escolha seus ingressos</span>')+'</div><button class="btn" data-a="checkout" data-e="'+e.id+'"'+(n&&e.status==='published'&&!e.paused?'':' disabled')+'>Continuar</button></div>'+(e.paused?'<p class="gray small">Vendas pausadas pelo produtor.</p>':'')}
+
+function checkoutView(){
+  var u=me();if(!u){location.hash='#/login';return ''}
+  if(!cart)return '<div class="empty">Carrinho vazio. <a class="green" href="#/">Ver eventos</a></div>';
+  var e=eventBy(cart.eventId),sub=0,n=0,rows=cart.items.map(function(it){var l=e.lots.find(function(x){return x.id===it.lotId});sub+=l.price*it.qty;n+=it.qty;return '<div class="row"><span>'+it.qty+'× '+esc(l.name)+'</span><b>'+brl(l.price*it.qty)+'</b></div>'}).join('');
+  var fee=feeFor(sub,n);
+  return '<a class="gray small" href="#/evento/'+e.id+'">← Voltar</a><h2 class="display">Checkout</h2><div class="panel"><b>'+esc(e.title)+'</b><div class="gray small">'+dt(e.date)+'</div><hr style="border:0;border-top:1px solid var(--line)">'+rows+
+  '<div class="row gray"><span>Taxa de serviço</span><span>'+brl(fee)+'</span></div><div class="row" style="font-size:20px"><b>Total</b><b class="green">'+brl(sub+fee)+'</b></div></div>'+
+  '<div class="panel"><b>Forma de pagamento (simulada)</b><label><input type="radio" name="m" value="PIX" checked style="width:auto;min-height:0"> Pix</label><label><input type="radio" name="m" value="CARTAO" style="width:auto;min-height:0"> Cartão de crédito</label>'+
+  '<p class="gray small">Na plataforma real, o pagamento só é aprovado quando o gateway confirma por webhook assinado. Nenhum dado de cartão é coletado nesta demo.</p><button class="btn" data-a="pay" style="width:100%">Simular pagamento aprovado</button></div>'}
+
+function ticketsView(){
+  var u=me();if(!u){location.hash='#/login';return ''}
+  var ts=db.tickets.filter(function(t){return t.userId===u.id}).reverse();
+  if(!ts.length)return '<h2 class="display">Meus ingressos</h2><div class="empty">Você ainda não comprou ingressos.<br><a class="green" href="#/">Ver eventos</a></div>';
+  return '<h2 class="display">Meus ingressos</h2>'+ts.map(function(t){var e=eventBy(t.eventId);
+    return '<div class="panel"><div class="tk"><div class="qr" data-qr="'+esc(payloadOf(t))+'"></div><div><span class="badge '+(t.status==='used'?'no':'ok')+'">'+(t.status==='used'?'Utilizado':'Válido')+'</span><h3 style="margin:8px 0 2px">'+esc(e?e.title:'')+'</h3><div class="gray small">'+(e?dt(e.date)+' · '+esc(e.venue):'')+'</div><div style="margin-top:6px">'+esc(t.lot)+' · '+esc(t.holder)+'</div><div class="gray small">Código: <b>'+t.code+'</b></div></div></div></div>'}).join('')}
+
+function loginView(){
+  return '<h2 class="display">Entrar</h2><div class="panel"><form data-f="login"><label for="le">E-mail</label><input id="le" type="email" required autocomplete="username"><label for="lp">Senha</label><input id="lp" type="password" required autocomplete="current-password"><div style="margin-top:14px"><button class="btn" style="width:100%">Entrar</button></div></form></div>'+
+  '<div class="panel"><b>Acessos de demonstração</b><p class="gray small">Toque para entrar direto.</p><div class="cols"><button class="btn ghost" data-a="demo" data-v="admin@bora.demo|admin123">Admin</button><button class="btn ghost" data-a="demo" data-v="produtor@bora.demo|produtor123">Produtor</button><button class="btn ghost" data-a="demo" data-v="portaria@bora.demo|portaria123">Portaria</button><button class="btn ghost" data-a="demo" data-v="comprador@bora.demo|comprador123">Comprador</button></div></div>'+
+  '<h2 class="display">Criar conta</h2><div class="panel"><form data-f="register"><label for="rn">Nome</label><input id="rn" required><label for="re">E-mail</label><input id="re" type="email" required><label for="rp">Senha (6+)</label><input id="rp" type="password" required minlength="6"><label for="rr">Tipo de conta</label><select id="rr"><option value="comprador">Comprador</option><option value="produtor">Produtor (precisa de aprovação do admin)</option></select><div style="margin-top:14px"><button class="btn" style="width:100%">Criar conta</button></div></form></div>'}
+
+function producerView(){
+  var u=me();if(!u||(u.role!=='produtor'&&u.role!=='admin'))return '<div class="empty">Área do produtor. <a class="green" href="#/login">Entrar</a></div>';
+  if(!u.approved)return '<div class="panel"><span class="badge wait">Aguardando aprovação</span><p>Seu cadastro de produtor foi enviado. O administrador precisa aprovar para você criar eventos.</p></div>';
+  var mine=db.events.filter(function(e){return u.role==='admin'||e.ownerId===u.id});
+  var tabs=[['eventos','Meus eventos'],['novo','Novo evento'],['vendas','Vendas']].map(function(t){return '<button class="chip'+(ui.ptab===t[0]?' on':'')+'" data-a="ptab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  var body='';
+  if(ui.ptab==='novo'){
+    body='<form data-f="event" class="panel"><label for="et">Nome do evento</label><input id="et" required maxlength="80"><label for="ec">Categoria</label><select id="ec">'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select><label for="ed">Data e hora</label><input id="ed" type="datetime-local" required><label for="ev">Local</label><input id="ev" required maxlength="80"><label for="ey">Cidade</label><input id="ey" required maxlength="60"><label for="ex">Descrição</label><textarea id="ex" maxlength="500"></textarea>'+
+    '<h3 class="display" style="font-size:16px;margin-top:18px">Lotes</h3><div id="lots">'+lotRow()+lotRow()+'</div><button type="button" class="btn ghost sm" data-a="addlot" style="margin-top:8px">+ Adicionar lote</button><div style="margin-top:16px"><button class="btn" style="width:100%">Enviar para aprovação</button></div></form>'}
+  else if(ui.ptab==='vendas'){
+    body=mine.length?'<div class="panel scroll"><table class="tbl"><tr><th>Evento</th><th>Vendidos</th><th>Bruto</th><th>Taxa</th><th>Líquido</th><th>Check-in</th></tr>'+mine.map(function(e){var os=db.orders.filter(function(o){return o.eventId===e.id});var sub=os.reduce(function(s,o){return s+o.subtotal},0),fee=os.reduce(function(s,o){return s+o.fee},0);var ts=db.tickets.filter(function(t){return t.eventId===e.id});
+      return '<tr><td>'+esc(e.title)+'</td><td>'+ts.length+'</td><td>'+brl(sub+fee)+'</td><td>'+brl(fee)+'</td><td class="green">'+brl(sub)+'</td><td>'+ts.filter(function(t){return t.status==='used'}).length+'/'+ts.length+'</td></tr>'}).join('')+'</table></div>':'<div class="empty">Sem vendas ainda.</div>'}
+  else{
+    body=mine.length?mine.map(function(e){var sold=e.lots.reduce(function(s,l){return s+l.sold},0),tot=e.lots.reduce(function(s,l){return s+l.qty},0);
+      var st=e.status==='published'?'<span class="badge ok">Publicado</span>':e.status==='pending'?'<span class="badge wait">Aguardando aprovação</span>':'<span class="badge no">Bloqueado</span>';
+      return '<div class="panel"><div class="row"><div><b>'+esc(e.title)+'</b> '+st+(e.paused?' <span class="badge">Pausado</span>':'')+'<div class="gray small">'+dt(e.date)+' · '+esc(e.venue)+' · '+sold+'/'+tot+' vendidos</div></div><div class="row"><a class="btn ghost sm" href="#/evento/'+e.id+'">Ver</a><button class="btn ghost sm" data-a="pause" data-e="'+e.id+'">'+(e.paused?'Retomar vendas':'Pausar vendas')+'</button></div></div></div>'}).join(''):'<div class="empty">Você ainda não criou eventos.</div>'}
+  return '<h2 class="display">Painel do produtor</h2><div class="tabs">'+tabs+'</div>'+body}
+function lotRow(){return '<div class="lotrow panel" style="margin:8px 0"><div class="cols"><div><label>Nome do lote</label><input class="ln" placeholder="Ex.: Pista" maxlength="40"></div><div><label>Preço (R$)</label><input class="lp" inputmode="decimal" placeholder="50,00"></div><div><label>Quantidade</label><input class="lq" type="number" min="1" max="100000" placeholder="100"></div></div></div>'}
+
+function gateView(){
+  var u=me();if(!u||(u.role!=='operador'&&u.role!=='admin'))return '<div class="empty">Área da portaria. <a class="green" href="#/login">Entrar como operador</a></div>';
+  var opts='<option value="any"'+(ui.gate==='any'?' selected':'')+'>Qualquer evento (modo demonstração)</option>'+db.events.filter(function(e){return e.status==='published'}).map(function(e){return '<option value="'+e.id+'"'+(ui.gate===e.id?' selected':'')+'>'+esc(e.title)+'</option>'}).join('');
+  return '<h2 class="display">Portaria</h2><div class="panel"><label for="gs">Evento</label><select id="gs">'+opts+'</select><div style="margin-top:12px"><video id="vid" playsinline muted style="display:none"></video><canvas id="cv" style="display:none"></canvas></div><div class="row" style="margin-top:12px"><button class="btn" data-a="cam" id="camBtn">Abrir câmera</button></div>'+
+  '<form data-f="manual" style="margin-top:12px"><label for="mc">Ou digite o código do ingresso</label><div class="row" style="flex-wrap:nowrap"><input id="mc" placeholder="Código de 10 caracteres" autocapitalize="characters"><button class="btn">Validar</button></div></form></div><div id="res"></div><h2 class="display">Relatório de entradas</h2><div id="gateLog"></div>'}
+function gateLog(){
+  var a=db.access.filter(function(x){return true}),ok=a.filter(function(x){return x.result==='ADMITTED'}).length;
+  var L={ADMITTED:['ok','Liberado'],ALREADY_USED:['no','Já usado'],INVALID:['no','Inválido'],WRONG_EVENT:['wait','Outro evento']};
+  return '<div class="cols"><div class="stat"><span class="gray small">Entradas liberadas</span><b>'+ok+'</b></div><div class="stat"><span class="gray small">Leituras recusadas</span><b>'+(a.length-ok)+'</b></div></div>'+(a.length?'<div class="panel scroll"><table class="tbl"><tr><th>Hora</th><th>Participante</th><th>Resultado</th><th>Operador</th></tr>'+a.slice(0,30).map(function(x){return '<tr><td>'+dt(x.at)+'</td><td>'+esc(x.holder||x.code)+'</td><td><span class="badge '+L[x.result][0]+'">'+L[x.result][1]+'</span></td><td>'+esc(x.op)+'</td></tr>'}).join('')+'</table></div>':'<div class="empty">Nenhuma leitura ainda.</div>')}
+function showRes(r){
+  var c=r.r==='ADMITTED'?'ok':r.r==='WRONG_EVENT'?'wait':'no',t={ADMITTED:'Entrada liberada',ALREADY_USED:'Já utilizado',INVALID:'Inválido',WRONG_EVENT:'Outro evento'}[r.r];
+  $('#res').innerHTML='<div class="res '+c+'" role="alert"><h3>'+t+'</h3><div>'+esc(r.msg)+'</div></div>';$('#gateLog').innerHTML=gateLog();if(navigator.vibrate)navigator.vibrate(r.r==='ADMITTED'?80:[120,60,120])}
+function stopCam(){scanning=false;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+async function startCam(){
+  var v=$('#vid');
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;v.style.display='block';await v.play();scanning=true;$('#camBtn').textContent='Fechar câmera';
+    var det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null,cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+    (async function loop(){if(!scanning)return;var raw=null;
+      try{if(det){var r=await det.detect(v);if(r.length)raw=r[0].rawValue}
+        else if(typeof jsQR==='function'&&v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;ctx.drawImage(v,0,0);var im=ctx.getImageData(0,0,cv.width,cv.height),q=jsQR(im.data,im.width,im.height);if(q)raw=q.data}}catch(e){}
+      if(raw&&(raw!==lastScan.c||Date.now()-lastScan.t>3000)){lastScan={c:raw,t:Date.now()};showRes(validateScan(raw,ui.gate,me()))}
+      setTimeout(loop,250)})()
+  }catch(e){stopCam();v.style.display='none';toast('Não consegui abrir a câmera. Permita o acesso ou digite o código.',true)}}
+
+function adminView(){
+  var u=me();if(!u||u.role!=='admin')return '<div class="empty">Área restrita. <a class="green" href="#/login">Entrar como admin</a></div>';
+  var tabs=[['dash','Dashboard'],['eventos','Eventos'],['produtores','Produtores'],['vendas','Vendas'],['taxas','Taxas']].map(function(t){return '<button class="chip'+(ui.atab===t[0]?' on':'')+'" data-a="atab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  var b='';
+  if(ui.atab==='dash'){
+    var vol=db.orders.reduce(function(s,o){return s+o.total},0),fee=db.orders.reduce(function(s,o){return s+o.fee},0);
+    var st=[['Volume vendido',brl(vol)],['Receita da plataforma',brl(fee)],['Ingressos vendidos',db.tickets.length],['Eventos ativos',db.events.filter(function(e){return e.status==='published'}).length],['Produtores',db.users.filter(function(x){return x.role==='produtor'&&x.approved}).length],['Eventos p/ aprovar',db.events.filter(function(e){return e.status==='pending'}).length],['Produtores p/ aprovar',db.users.filter(function(x){return x.role==='produtor'&&!x.approved}).length],['Check-ins',db.tickets.filter(function(t){return t.status==='used'}).length]];
+    b='<div class="cols">'+st.map(function(s){return '<div class="stat"><span class="gray small">'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join('')+'</div><div class="panel" style="margin-top:16px"><b>Dados da demo</b><p class="gray small">Tudo fica salvo só neste navegador.</p><button class="btn red sm" data-a="reset">Restaurar dados de exemplo</button></div>'}
+  else if(ui.atab==='eventos'){
+    b=db.events.length?db.events.map(function(e){var o=userBy(e.ownerId);return '<div class="panel"><div class="row"><div><b>'+esc(e.title)+'</b> <span class="badge '+(e.status==='published'?'ok':e.status==='pending'?'wait':'no')+'">'+({published:'Publicado',pending:'Aguardando',blocked:'Bloqueado'}[e.status])+'</span><div class="gray small">'+esc(o?o.name:'?')+' · '+dt(e.date)+'</div></div><div class="row">'+(e.status!=='published'?'<button class="btn sm" data-a="evst" data-e="'+e.id+'" data-v="published">Aprovar</button>':'')+(e.status!=='blocked'?'<button class="btn red sm" data-a="evst" data-e="'+e.id+'" data-v="blocked">Bloquear</button>':'')+'</div></div></div>'}).join(''):'<div class="empty">Sem eventos.</div>'}
+  else if(ui.atab==='produtores'){
+    var ps=db.users.filter(function(x){return x.role==='produtor'});
+    b=ps.map(function(p){return '<div class="panel"><div class="row"><div><b>'+esc(p.name)+'</b> <span class="badge '+(p.blocked?'no':p.approved?'ok':'wait')+'">'+(p.blocked?'Bloqueado':p.approved?'Aprovado':'Aguardando')+'</span><div class="gray small">'+esc(p.email)+'</div></div><div class="row">'+(!p.approved?'<button class="btn sm" data-a="pst" data-u="'+p.id+'" data-v="approve">Aprovar</button>':'')+(p.blocked?'<button class="btn ghost sm" data-a="pst" data-u="'+p.id+'" data-v="unblock">Desbloquear</button>':'<button class="btn red sm" data-a="pst" data-u="'+p.id+'" data-v="block">Bloquear</button>')+'</div></div></div>'}).join('')}
+  else if(ui.atab==='vendas'){
+    b=db.orders.length?'<div class="panel scroll"><table class="tbl"><tr><th>Data</th><th>Comprador</th><th>Evento</th><th>Total</th><th>Taxa</th></tr>'+db.orders.slice().reverse().map(function(o){var e=eventBy(o.eventId),c=userBy(o.userId);return '<tr><td>'+dt(o.createdAt)+'</td><td>'+esc(c?c.name:'?')+'</td><td>'+esc(e?e.title:'?')+'</td><td>'+brl(o.total)+'</td><td class="green">'+brl(o.fee)+'</td></tr>'}).join('')+'</table></div>':'<div class="empty">Nenhuma venda ainda.</div>'}
+  else{
+    b='<form class="panel" data-f="fees"><b>Taxas da plataforma</b><p class="gray small">Valem para novos pedidos. Nada fixo no código.</p><label for="fp">Percentual por pedido (%)</label><input id="fp" inputmode="decimal" value="'+db.settings.feePct+'"><label for="ff">Taxa fixa por ingresso (R$)</label><input id="ff" inputmode="decimal" value="'+(db.settings.feeFixed/100).toFixed(2).replace('.',',')+'"><div style="margin-top:14px"><button class="btn">Salvar taxas</button></div></form>'}
+  return '<h2 class="display">Painel administrativo</h2><div class="tabs">'+tabs+'</div>'+b}
+
+var routes={'':home,evento:eventView,checkout:checkoutView,ingressos:ticketsView,produtor:producerView,portaria:gateView,admin:adminView,login:loginView};
+var lastHash=null;
+function draw(){
+  stopCam();var h=location.hash.slice(1)||'/',p=h.split('/'),fn=routes[p[1]||''],keep=lastHash===h;
+  var y=window.scrollY;app.innerHTML=nav()+(fn?fn(p[2]):'<div class="empty">Página não encontrada.</div>');
+  document.querySelectorAll('[data-qr]').forEach(function(el){if(typeof QRCode==='function'){new QRCode(el,{text:el.getAttribute('data-qr'),width:176,height:176,correctLevel:QRCode.CorrectLevel.M})}else el.textContent='QR indisponível (sem internet)'});
+  if((p[1]||'')==='')updateGrid();
+  if(p[1]==='portaria'&&$('#gateLog'))$('#gateLog').innerHTML=gateLog();
+  window.scrollTo(0,keep?y:0);lastHash=h}
+window.addEventListener('hashchange',draw);
+
+var A={
+ cat:function(b){ui.cat=b.dataset.v;updateGrid()},
+ qty:function(b){var l=b.dataset.l,e=db.events.find(function(x){return x.lots.some(function(y){return y.id===l})}),lot=e.lots.find(function(y){return y.id===l});ui.qty[l]=Math.max(0,Math.min(6,avail(lot),(ui.qty[l]||0)+Number(b.dataset.s)));draw()},
+ checkout:function(b){var e=eventBy(b.dataset.e),items=e.lots.filter(function(l){return ui.qty[l.id]>0}).map(function(l){return{lotId:l.id,qty:ui.qty[l.id]}});
+   if(!me()){toast('Entre ou crie uma conta para comprar.',true);location.hash='#/login';return}cart={eventId:e.id,items:items};location.hash='#/checkout'},
+ pay:function(){var m=document.querySelector('input[name=m]:checked').value;try{createOrder(me().id,cart.eventId,cart.items,m);ui.qty={};cart=null;toast('Pagamento aprovado (simulado)! Seus ingressos estão prontos.');location.hash='#/ingressos'}catch(e){toast(e.message,true)}},
+ logout:function(){localStorage.removeItem('bora_session');location.hash='#/';draw()},
+ demo:function(b){var c=b.dataset.v.split('|');try{localStorage.setItem('bora_session',login(c[0],c[1]).id);var r=userBy(localStorage.getItem('bora_session')).role;location.hash=({admin:'#/admin',produtor:'#/produtor',operador:'#/portaria'})[r]||'#/'}catch(e){toast(e.message,true)}},
+ ptab:function(b){ui.ptab=b.dataset.v;draw()},
+ atab:function(b){ui.atab=b.dataset.v;draw()},
+ addlot:function(){$('#lots').insertAdjacentHTML('beforeend',lotRow())},
+ pause:function(b){var e=eventBy(b.dataset.e);e.paused=!e.paused;save();draw()},
+ evst:function(b){eventBy(b.dataset.e).status=b.dataset.v;save();toast('Evento atualizado.');draw()},
+ pst:function(b){var u=userBy(b.dataset.u),v=b.dataset.v;if(v==='approve')u.approved=true;if(v==='block')u.blocked=true;if(v==='unblock')u.blocked=false;save();toast('Produtor atualizado.');draw()},
+ reset:function(){if(confirm('Apagar tudo e voltar aos dados de exemplo?')){localStorage.removeItem(KEY);localStorage.removeItem('bora_session');db=load();location.hash='#/';draw()}},
+ cam:function(){if(scanning){stopCam();$('#vid').style.display='none';$('#camBtn').textContent='Abrir câmera'}else startCam()}
+};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+document.addEventListener('input',function(e){if(e.target.id==='q'){ui.q=e.target.value;updateGrid()}});
+document.addEventListener('change',function(e){if(e.target.id==='gs')ui.gate=e.target.value});
+function money(s){var n=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(n)?Math.round(n*100):NaN}
+document.addEventListener('submit',function(e){var f=e.target.dataset.f;if(!f)return;e.preventDefault();
+ try{
+  if(f==='login'){localStorage.setItem('bora_session',login($('#le').value,$('#lp').value).id);location.hash='#/'}
+  else if(f==='register'){var u=register($('#rn').value,$('#re').value,$('#rp').value,$('#rr').value);localStorage.setItem('bora_session',u.id);toast(u.approved?'Conta criada!':'Conta criada. Aguarde a aprovação do admin.');location.hash=u.approved?'#/':'#/produtor'}
+  else if(f==='manual'){var r=validateScan($('#mc').value,ui.gate,me());showRes(r);$('#mc').value=''}
+  else if(f==='fees'){var p=parseFloat(String($('#fp').value).replace(',','.')),x=money($('#ff').value);if(!(p>=0&&p<=50)||!(x>=0))throw new Error('Valores inválidos (percentual de 0 a 50).');db.settings.feePct=p;db.settings.feeFixed=x;save();toast('Taxas salvas.')}
+  else if(f==='event'){var u2=me(),lots=[];document.querySelectorAll('.lotrow').forEach(function(r){var n=r.querySelector('.ln').value.trim(),pr=money(r.querySelector('.lp').value),q=parseInt(r.querySelector('.lq').value,10);if(n||r.querySelector('.lp').value||r.querySelector('.lq').value){if(!n||!(pr>=0)||!(q>=1))throw new Error('Preencha nome, preço e quantidade de cada lote.');lots.push({id:'l_'+uid(),name:n,price:pr,qty:q,sold:0})}});
+    if(!lots.length)throw new Error('Crie pelo menos um lote.');var d=new Date($('#ed').value);if(isNaN(d))throw new Error('Data inválida.');
+    db.events.push({id:'e_'+uid(),ownerId:u2.id,title:$('#et').value.trim(),category:$('#ec').value,city:$('#ey').value.trim(),venue:$('#ev').value.trim(),date:d.toISOString(),desc:$('#ex').value.trim(),status:'pending',paused:false,lots:lots});save();ui.ptab='eventos';toast('Evento enviado para aprovação do admin.')}
+ }catch(err){toast(err.message,true);return}
+ draw()});
+draw();
+</script>
+</body>
+</html>
